@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>BREAKTHROUGH — Sol's RNG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fondamento:ital@0;1&family=Montserrat:wght@700;800;900&family=Sarpanch:wght@400;500;600;700&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="roll-gate-active">
+  <!-- Centered Roll Gate -->
+  <div id="roll-gate" class="roll-gate">
+    <button id="roll-btn" class="roll-btn" type="button">
+      <span class="roll-label">Roll</span>
+      <span class="luck-subtext">2x Luck Active</span>
+    </button>
+  </div>
+
+  <!-- Full-viewport Cutscene Overlay -->
+  <div id="cutscene-overlay" class="cutscene-overlay hidden" role="dialog" aria-modal="true" aria-label="BREAKTHROUGH cutscene">
+      <div id="screen-fade" class="screen-fade" aria-hidden="true"></div>
+    <video
+      id="cutscene-video"
+      src="Videos/BreakthroughCutsceneV2.mp4"
+      playsinline>
+    </video>
+    <button id="skip-cutscene" class="skip-btn" type="button">Skip Cutscene &rarr;</button>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#top">The TRANSCENDENTS</a>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#description">Description</a>
+      <a href="#overview">Overview</a>
+      <a href="#appearance">Appearance</a>
+      <a href="#cutscene">Cutscene</a>
+      <a href="#reaction">Reaction</a>
+      <a href="#references">References</a>
+    </nav>
+    <button id="replay-cutscene" class="replay-btn" type="button">Replay Cutscene</button>
+  </header>
+
+  <main id="top" class="stage">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SOL'S RNG &middot; TRANSCENDENT AURAS</p>
+        <h1>BREAKTHROUGH</h1>
+        <p class="roll-announcement">
+          <code>(@Player) has found ???, chance of 1 in 1,999,999,999 [BREAKTHROUGH!]</code>
+        </p>
+        <p class="lead">
+          A <strong>TRANSCENDENT</strong>-tier aura sitting at <strong>1 in 1,999,999,999</strong>.
+          Despite it being in the Null biome family, it is <strong>not obtainable inside the Null biome</strong>
+          and must trigger via breakthrough outside of it.
+        </p>
+
+        <div class="spec-grid" aria-label="Key aura metrics">
+          <div class="spec-card">
+            <span class="spec-label">Rarity</span>
+            <strong class="spec-value">1 in 1,999,999,999</strong>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Tier</span>
+            <strong class="spec-value">TRANSCENDENT</strong>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Biome Rule</span>
+            <strong class="spec-value">NOT during Null</strong>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Added In</span>
+            <strong class="spec-value">Eon 1-14</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="monolith-frame">
+        <div class="monolith-tag">COLLECTION</div>
+        <img class="collection-gif" src="Images/BreakthroughCollection.gif" alt="BREAKTHROUGH aura collection animation">
+        <div class="monolith-caption">BreakthroughCollection.gif</div>
+
+        <div class="media-subrow">
+          <button
+            id="stat-toggle"
+            class="stat-thumb-btn"
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="stat-modal"
+            title="Click to expand BreakthroughStat.webp">
+            <img class="stat-thumb" src="Images/BreakthroughStat.webp" alt="BREAKTHROUGH roll stats card">
+            <span class="stat-expand-label">Expand</span>
+          </button>
+
+          <div class="theme-player" aria-label="Breakthrough theme audio player">
+            <audio id="theme-audio" preload="metadata">
+              <source src="Audio/BreakthroughTheme.mp3" type="audio/mpeg">
+            </audio>
+            <div class="theme-meta">
+              <span class="theme-title">Flow - Creo</span>
+              <span id="theme-time" class="theme-time">0:00 / 0:00</span>
+            </div>
+            <div class="theme-controls">
+              <button id="theme-play-btn" class="theme-btn" type="button" aria-label="Play audio">Play</button>
+              <input
+                id="theme-seek"
+                class="theme-seek"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                step="0.1"
+                aria-label="Seek theme audio">
+              <button id="theme-mute-btn" class="theme-btn" type="button" aria-label="Mute audio">Mute</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="description" class="panel panel-lore">
+      <div class="panel-head">
+        <span class="panel-index">01</span>
+        <h2>Description</h2>
+      </div>
+      <blockquote class="lore-quote">
+        <p>"Something that existed several ERAs ago.</p>
+        <p>It is believed that at some point it completely disappeared, but for some reason some fragments come together to form a shape.</p>
+        <p>We would not be able to guess what this is, except You."</p>
+      </blockquote>
+      <p class="lore-note">
+        Cutscene inspiration: <em>Nullscapes</em> from <em>Geometry Dash</em>.
+      </p>
+    </section>
+
+    <section id="overview" class="panel">
+      <div class="panel-head">
+        <span class="panel-index">02</span>
+        <h2>Overview</h2>
+      </div>
+      <p>
+        BREAKTHROUGH is the 6th TRANSCENDENT tier aura that was released in the game. This aura sits among the
+        rarest Transcendent pulls in <em>Sol's RNG</em>. When rolled, the server announces the drop as <code>???</code>
+        with the <code>[BREAKTHROUGH!]</code> tag.
+      </p>
+    </section>
+
+    <section id="appearance" class="panel">
+      <div class="panel-head">
+        <span class="panel-index">03</span>
+        <h2>Appearance</h2>
+      </div>
+      <p>
+        BREAKTHROUGH consists of a huge, black and white aura, featuring large, shattered monoliths behind and
+        around the player. Directly behind the player is the biggest monolith included in the aura. It is split
+        in half, with a spark of light through the cracks, releasing gentle, white, flowing particles to the
+        left and right of it. The player calmly floats above a light reflecting through a crack in the ground,
+        looking ahead. The light that is emitting from the crack is in a rectangular floor, similar to a sort
+        of road, with a circular disc below it. Glass shards float up from the ground, fading away as they
+        ascend upward. There is also faint black smoke floating that goes slightly upwards.
+      </p>
+    </section>
+
+    <section id="cutscene" class="panel">
+      <div class="panel-head">
+        <span class="panel-index">04</span>
+        <h2>Cutscene</h2>
+      </div>
+      <p>
+        The player's screen slowly fades to black as the soundtrack of the aura plays. Then, the screen
+        progressively switches 4 times between views of different monoliths with a bright crack around
+        them, with each having different point of perspective and with text appearing. The texts appear in
+        the following order:
+      </p>
+      <ul class="script-lines">
+        <li><em>i - started with few.</em></li>
+        <li><em>ii - only less it gets.</em></li>
+        <li><em>iii - time by time, now empty.</em></li>
+        <li><em>iv - and there was nothing left.</em></li>
+      </ul>
+      <p>
+        During the 4th text, the colors shift to only show white and black colors at a high contrast.
+        After the screen switches through these 4 texts, the screen switches to a full black background
+        with text saying:
+      </p>
+      <ul class="script-lines">
+        <li><em>get out of my head</em></li>
+      </ul>
+      <p>
+        After this, the screen switches to view all five monoliths present in the aura, slowly zooming
+        out, with new texts appearing in the following order:
+      </p>
+      <ul class="script-lines">
+        <li><em>it wasn't gone</em></li>
+        <li><em>with only 5 fragments left</em></li>
+      </ul>
+      <p>
+        And then, from the top of the screen, the following words appear one after the other to the beat
+        of the song:
+      </p>
+      <ul class="script-lines script-stack">
+        <li><em>how</em></li>
+        <li><em>much</em></li>
+        <li><em>do</em></li>
+        <li><em>you</em></li>
+        <li><em>believe</em></li>
+        <li><em>in</em></li>
+        <li><em>this</em></li>
+        <li><em>world?</em></li>
+      </ul>
+      <p>
+        Then the cutscene transitions to a black screen again then fades away, revealing
+        <span class="inline-badge">BREAKTHROUGH</span>.
+      </p>
+    </section>
+
+    <section id="reaction" class="panel">
+      <div class="panel-head">
+        <span class="panel-index">05</span>
+        <h2>Reaction</h2>
+      </div>
+      <p>
+        Returning to <em>Sol's RNG</em> after over a year away, <strong>DarkVYT</strong> pops saved
+        Heavenly II potions and hits the 1 in 1,999,999,999 pull—complete with the cutscene shock
+        and post-roll reveal.
+      </p>
+      <p class="reaction-link-wrap">
+        <a
+          class="reaction-link"
+          href="https://www.youtube.com/watch?v=kFPGigh4kXo"
+          target="_blank"
+          rel="noopener noreferrer">
+          Watch on YouTube: Rolling Breakthrough With My Friend | Sols RNG (DarkVYT) &rarr;
+        </a>
+      </p>
+    </section>
+
+    <section id="references" class="panel">
+      <div class="panel-head">
+        <span class="panel-index">06</span>
+        <h2>References</h2>
+      </div>
+      <ol class="source-list">
+        <li> BREAKTHROUGH Stat Found &mdash; From a friend of mine (I STILL dont have this aura :( I need your luck to pull this one pls pls pls) </li>
+        <li> BREAKTHROUGH Aura GIF &mdash; From the same friend that provided the Stat. </li>
+        <li> BREAKTHROUGH Cutscene recorded by Chromati_kk on Youtube &mdash; <a href="https://www.youtube.com/watch?v=1jDF8kmZDWk" target="_blank" rel="noopener noreferrer"><em>(Roblox Sol's RNG) BREAKTHROUGH Reworked Cutscene!</em></a></li>
+        <li> BREAKTHROUGH Obtainment Reaction by ReactionDarkVYT (YouTube) &mdash; <a href="https://www.youtube.com/watch?v=kFPGigh4kXo" target="_blank" rel="noopener noreferrer"><em>Rolling Breakthrough With My Friend | Sols RNG</em></a></li>
+        <li> BREAKTHROUGH Theme Song &mdash; <a href="https://www.youtube.com/watch?v=MM87r7GjzW8&list=RDMM87r7GjzW8&start_radio=1" target="_blank" rel="noopener noreferrer"><em>Creo - Flow</em></a></li>
+        <li> Website Background &mdash; <a href="https://backrooms.fandom.com/zh/wiki/Level_401" target="_blank" rel="noopener noreferrer"><em>LEVEL 401 (SPACEGRAVE) - Backrooms</em></a></li>
+
+      </ol>
+    </section>
+  </main>
+
+  <div id="stat-modal" class="stat-modal hidden" role="dialog" aria-modal="true" aria-label="BREAKTHROUGH discovery stats">
+    <div class="stat-modal-card">
+      <div class="stat-modal-head">
+        <span>BreakthroughStat.webp</span>
+        <button id="stat-modal-close" class="theme-btn" type="button" aria-label="Close stat preview">Close</button>
+      </div>
+      <img src="Images/BreakthroughStat.webp" alt="Full BREAKTHROUGH discovery stats card">
+      <p class="stat-modal-caption">
+        Rolled at 50,855,170 Rolls &middot; 444.73 Luck &middot; July 14, 2026 (1:52 AM)
+      </p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>BREAKTHROUGH Dossier</span>
+    <span>Last updated December 20, 2026</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
