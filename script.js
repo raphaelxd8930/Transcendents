@@ -8,7 +8,8 @@ const replayBtn =
   document.getElementById("replay-cutscene");
 const screenFade = document.getElementById("screen-fade");
 
-const FIRST_ROLL_STORAGE_KEY = "breakthrough_first_roll_completed";
+const FIRST_ROLL_STORAGE_KEY =
+  document.body.dataset.rollStorageKey || "aura_first_roll_completed";
 const FADE_IN_MS = 900;
 const FADE_OUT_MS = 950;
 
@@ -56,11 +57,9 @@ async function openCutscene({ requireFullWatch }) {
   isTransitioning = true;
   clearTransitionTimer();
 
-  // 1. Slowly fade screen to black before starting the cutscene
   setFade(true, FADE_IN_MS);
   await wait(FADE_IN_MS);
 
-  // 2. Swap out roll gate & mount cutscene underneath the black veil
   if (rollGate) rollGate.classList.add("hidden");
   document.body.classList.remove("roll-gate-active");
 
@@ -77,7 +76,6 @@ async function openCutscene({ requireFullWatch }) {
     video.play().catch(() => {});
   }
 
-  // 3. Fade out from black into the cutscene
   await wait(60);
   setFade(false, FADE_OUT_MS);
   await wait(FADE_OUT_MS);
@@ -89,11 +87,9 @@ async function finishCutscene() {
   isTransitioning = true;
   clearTransitionTimer();
 
-  // 1. Fade to black as the cutscene ends
   setFade(true, FADE_IN_MS);
   await wait(FADE_IN_MS);
 
-  // 2. Tear down cutscene while hidden behind black
   overlay.classList.add("hidden");
   overlay.classList.remove("first-roll-lock");
   document.body.classList.remove("cutscene-active");
@@ -104,7 +100,6 @@ async function finishCutscene() {
     isFirstRollLocked = false;
   }
 
-  // 3. Fade out from black to reveal the BREAKTHROUGH aura dossier
   await wait(80);
   setFade(false, FADE_OUT_MS);
   await wait(FADE_OUT_MS);
@@ -176,7 +171,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-/* Custom Theme Audio Player (Play/Pause, Mute, Manual Seek only) */
+/* Custom Theme Audio Player */
 const themeAudio = document.getElementById("theme-audio");
 const themePlayBtn = document.getElementById("theme-play-btn");
 const themeMuteBtn = document.getElementById("theme-mute-btn");
@@ -266,3 +261,30 @@ if (themeAudio && themePlayBtn && themeMuteBtn && themeSeek && themeTime) {
 
   syncAudioUI();
 }
+
+/* Ability Tabs (pages that have [data-skill-tab]) */
+const skillTabs = Array.from(document.querySelectorAll("[data-skill-tab]"));
+const skillPanels = Array.from(document.querySelectorAll("[data-skill-panel]"));
+
+skillTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const targetId = tab.getAttribute("data-skill-tab");
+
+    skillTabs.forEach((btn) => {
+      const active = btn === tab;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    skillPanels.forEach((panel) => {
+      const active = panel.getAttribute("data-skill-panel") === targetId;
+      panel.classList.toggle("is-active", active);
+      panel.hidden = !active;
+
+      const vid = panel.querySelector("video");
+      if (vid && !active) {
+        vid.pause();
+      }
+    });
+  });
+});

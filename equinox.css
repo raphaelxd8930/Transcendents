@@ -1,0 +1,232 @@
+.equinox-theme {
+  --void: #040406;
+  --obsidian: rgba(14, 15, 19, 0.78);
+  --obsidian-strong: rgba(7, 8, 11, 0.92);
+  --cobalt: #b8beca;
+  --flare: #ffffff;
+  --text: #e6e9ef;
+  --muted: #9aa2b2;
+  --line: rgba(210, 216, 228, 0.28);
+  --line-bright: rgba(255, 255, 255, 0.78);
+
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 65%),
+    linear-gradient(180deg, rgba(6, 7, 10, 0.72), rgba(2, 2, 4, 0.92)),
+    url("images/Lvl401Backrooms.webp") center / cover no-repeat fixed;
+}
+
+.equinox-wordmark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14em;
+  margin: 0;
+  padding: 0.25rem 0.45rem;
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.8vw, 3.25rem);
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  background: none;
+  border: none;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+/* Offset ghost echoes matching the reference image */
+.equinox-wordmark::before,
+.equinox-wordmark::after {
+  content: "『" attr(data-text) "』";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14em;
+  padding: 0.25rem 0.45rem;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.equinox-wordmark::before {
+  transform: translate(-6px, -2px);
+  color: rgba(215, 226, 245, 0.34);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
+}
+
+.equinox-wordmark::after {
+  transform: translate(7px, 4px);
+  color: rgba(6, 9, 18, 0.75);
+  -webkit-text-stroke: 1.2px rgba(235, 242, 255, 0.72);
+}
+
+/* Main split-tone fill (bright upper/eclipse band + dark lower/core band) */
+.equinox-wordmark .eq-text,
+.equinox-wordmark .eq-bracket {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #eef3ff 42%,
+    #2d3548 48%,
+    #0c101a 56%,
+    #dce4f5 86%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.1px rgba(240, 246, 255, 0.92);
+  filter: drop-shadow(0 0 12px rgba(210, 226, 255, 0.35));
+}
+
+.equinox-wordmark .eq-bracket {
+  font-style: normal;
+  font-weight: 600;
+  transform: translateY(-0.06em);
+}
+
+.equinox-theme .hero {
+  background: linear-gradient(145deg, rgba(28, 31, 39, 0.84), rgba(7, 8, 11, 0.92));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 255, 255, 0.12);
+}
+
+.equinox-theme .roll-announcement {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.equinox-theme .monolith-frame,
+.equinox-theme .theme-player,
+.equinox-theme .stat-thumb-btn,
+.equinox-theme .spec-card {
+  background: #050609;
+  border-color: rgba(226, 232, 244, 0.55);
+  box-shadow: inset 0 0 0 1px #161922;
+}
+
+.equinox-theme .collection-gif {
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.equinox-theme .stat-expand-label,
+.equinox-theme .theme-btn,
+.equinox-theme .replay-btn {
+  background: #0b0d12;
+  border-color: rgba(235, 240, 250, 0.65);
+  color: #ffffff;
+}
+
+.equinox-theme .theme-seek {
+  accent-color: #ffffff;
+}
+
+.skill-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 2px solid var(--line);
+}
+
+.skill-tab {
+  padding: 0.55rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: rgba(5, 6, 9, 0.7);
+  border: 1.5px solid var(--line);
+  border-bottom: none;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.skill-tab:hover,
+.skill-tab:focus-visible {
+  color: var(--flare);
+  border-color: var(--line-bright);
+  outline: none;
+}
+
+.skill-tab.is-active {
+  color: var(--flare);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--line-bright);
+}
+
+.skill-panel p + p {
+  margin-top: 0.7rem;
+}
+
+.skill-video-frame {
+  margin-top: 0.95rem;
+  border: 1.5px solid var(--line-bright);
+  background: #020305;
+  overflow: hidden;
+}
+
+.skill-video-frame video {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+}
+
+.eq-inline-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.08em;
+  padding: 0 0.18rem;
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.96em;
+  line-height: 1;
+  vertical-align: baseline;
+  isolation: isolate;
+}
+
+.eq-inline-mark .eq-text,
+.eq-inline-mark .eq-bracket {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #eef3ff 42%,
+    #2d3548 50%,
+    #dce4f5 88%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.7px rgba(240, 246, 255, 0.9);
+}
+
+.eq-inline-mark .eq-bracket {
+  font-style: normal;
+}
+
+.eq-script-lines {
+  list-style: none;
+  padding-left: 1.1rem;
+}
+
+.eq-script-lines li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0.45rem 0;
+}
+
+.eq-glyph {
+  font-family: "Noto Serif TC", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--flare);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}

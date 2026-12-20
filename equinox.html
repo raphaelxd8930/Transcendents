@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <title>EQUINOX — Sol's RNG</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fondamento:ital@0;1&family=Montserrat:wght@700;800;900&family=Noto+Serif+TC:wght@600;700;900&family=Sarpanch:wght@400;500;600;700&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="maindesign.css" />
+        <link rel="stylesheet" href="equinox.css" />
+    </head>
+    <body class="roll-gate-active equinox-theme">
+        <!-- Centered Roll Gate -->
+        <div id="roll-gate" class="roll-gate">
+            <button id="roll-btn" class="roll-btn" type="button">
+                <span class="roll-label">Roll</span>
+                <span class="luck-subtext">2x Luck Active</span>
+            </button>
+        </div>
+
+        <!-- Full-viewport Cutscene Overlay -->
+        <div
+            id="cutscene-overlay"
+            class="cutscene-overlay hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="EQUINOX cutscene"
+        >
+            <video
+                id="cutscene-video"
+                src="videos/EquinoxCutscene.mp4"
+                playsinline
+            ></video>
+            <button id="skip-cutscene" class="skip-btn" type="button">
+                Skip Cutscene &rarr;
+            </button>
+        </div>
+
+        <!-- Full-viewport Fade Veil (pre-cutscene & post-cutscene aura reveal) -->
+        <div id="screen-fade" class="screen-fade" aria-hidden="true"></div>
+
+        <header class="topbar">
+            <a class="brand" href="index.html">The TRANSCENDENTS</a>
+            <nav class="nav-links" aria-label="Section navigation">
+                <a href="index.html">Home</a>
+                <a href="#description">Description</a>
+                <a href="#overview">Overview</a>
+                <a href="#appearance">Appearance</a>
+                <a href="#skills">Skills</a>
+                <a href="#cutscene">Cutscene</a>
+                <a href="#references">References</a>
+            </nav>
+        </header>
+
+        <main id="top" class="stage">
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">SOL'S RNG &middot; TRANSCENDENT AURAS</p>
+                    <h1 class="equinox-wordmark" data-text="EQUINOX">
+                        <span class="eq-bracket" aria-hidden="true">『</span
+                        ><span class="eq-text">EQUINOX</span
+                        ><span class="eq-bracket" aria-hidden="true">』</span>
+                    </h1>
+                    <p class="roll-announcement">
+                        <code
+                            >[@Player] has found the [???????] between POSITIVE
+                            and NEGATIVE.</code
+                        >
+                    </p>
+                    <p class="lead">
+                        A monochrome <strong>TRANSCENDENT</strong>-tier aura
+                        sitting at <strong>1 in 2,500,000,000</strong>. Built
+                        around opposing light and negative poles locked in
+                        equilibrium above a fractured stone dais.
+                    </p>
+
+                    <div class="spec-grid" aria-label="Key aura metrics">
+                        <div class="spec-card">
+                            <span class="spec-label">Rarity</span>
+                            <strong class="spec-value"
+                                >1 in 2,500,000,000</strong
+                            >
+                        </div>
+                        <div class="spec-card">
+                            <span class="spec-label">Tier</span>
+                            <strong class="spec-value">TRANSCENDENT</strong>
+                        </div>
+                        <div class="spec-card">
+                            <span class="spec-label">Amplify</span>
+                            <strong class="spec-value">None</strong>
+                        </div>
+                        <div class="spec-card">
+                            <span class="spec-label">Added in</span>
+                            <strong class="spec-value"
+                                >Eon 1-7</strong
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="monolith-frame">
+                    <div class="monolith-tag">COLLECTION</div>
+                    <img
+                        class="collection-gif"
+                        src="images/EquinoxCollection.gif"
+                        alt="EQUINOX aura collection preview"
+                    />
+                    <div class="monolith-caption">EquinoxCollection.gif</div>
+
+                    <div class="media-subrow">
+                        <button
+                            id="stat-toggle"
+                            class="stat-thumb-btn"
+                            type="button"
+                            aria-haspopup="dialog"
+                            aria-expanded="false"
+                            aria-controls="stat-modal"
+                            title="Click to expand EquinoxStat.webp"
+                        >
+                            <img
+                                class="stat-thumb"
+                                src="images/EquinoxStat.png"
+                                alt="EQUINOX roll stats card"
+                            />
+                            <span class="stat-expand-label">Expand</span>
+                        </button>
+
+                        <div
+                            class="theme-player"
+                            aria-label="Equinox theme audio player"
+                        >
+                            <audio id="theme-audio" preload="metadata">
+                                <source
+                                    src="audio/EquinoxTheme.mp3"
+                                    type="audio/mpeg"
+                                />
+                            </audio>
+                            <div class="theme-meta">
+                                <span class="theme-title"
+                                    >Theme: EQUINOCTIAL POINT - aakiro &amp; rocca108</span
+                                >
+                                <span id="theme-time" class="theme-time"
+                                    >0:00 / 0:00</span
+                                >
+                            </div>
+                            <div class="theme-controls">
+                                <button
+                                    id="theme-play-btn"
+                                    class="theme-btn"
+                                    type="button"
+                                    aria-label="Play audio"
+                                >
+                                    Play
+                                </button>
+                                <input
+                                    id="theme-seek"
+                                    class="theme-seek"
+                                    type="range"
+                                    min="0"
+                                    max="100"
+                                    value="0"
+                                    step="0.1"
+                                    aria-label="Seek theme audio"
+                                />
+                                <button
+                                    id="theme-mute-btn"
+                                    class="theme-btn"
+                                    type="button"
+                                    aria-label="Mute audio"
+                                >
+                                    Mute
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="description" class="panel panel-lore">
+                <div class="panel-head">
+                    <span class="panel-index">01</span>
+                    <h2>Description</h2>
+                </div>
+                <blockquote class="lore-quote">
+                    <p>
+                        The force that exists between [陰NEGATIVE陰] and
+                        [陽POSITIVE陽].
+                    </p>
+                    <br />
+                    <p>
+                        The armony between [衡BALANCE衡] and [無NOTHINGNESS無].
+                    </p>
+                    <br />
+                    <p>
+                        Something that is made up of the concept itself.
+                        Constant and Absolute. Immutable and Everstill.
+                    </p>
+                    <br />
+                    <p>
+                        Forever only [纯PURE纯] [荣GLORY荣]. Forever the
+                        [终END终] and the [始BEGINNING始].
+                    </p>
+                    <br />
+                    <p>
+                        A concept told to Esoterics and Exoterics, yet
+                        understood by either, by neither or by both.
+                    </p>
+                </blockquote>
+                <p class="lore-note">
+                    Track credit: <em>EQUINOCTIAL POINT</em> by racoa008 &amp;
+                    nokoiroo.
+                </p>
+            </section>
+
+            <section id="overview" class="panel">
+                <div class="panel-head">
+                    <span class="panel-index">02</span>
+                    <h2>Overview</h2>
+                </div>
+                <p>
+                    EQUINOX is a <strong>TRANSCENDENT</strong>-tier aura at
+                    <code>1 in 2,500,000,000</code>
+                    with no biome/condition amplifier. Its visual identity
+                    centers on two counter-orbiting spheres—one blazing white,
+                    one eclipsed in obsidian—suspended over a runic stone stage.
+                </p>
+            </section>
+
+            <section id="appearance" class="panel">
+                <div class="panel-head">
+                    <span class="panel-index">03</span>
+                    <h2>Appearance</h2>
+                </div>
+                <p>
+                    When the player equips 『EQUINOX』, one black and one white
+                    sphere appear and circle around the player. A neon-white
+                    star can be seen within these spheres, a white ring also
+                    appears around both spheres. A white circle appears below
+                    the player, which releases small black splinters and spreads
+                    them. One large black and one large white circle forms
+                    around the underside of the entire aura. In the very center
+                    of the aura, along with the player, is a Chinese
+                    word,「衡」, below the player, which translates to "balance"
+                    in English. Four small orbs with the Chinese words 陰, 陽,
+                    衡, and 無 are formed around the player's head respectively.
+                    Zooming the camera closer to 『EQUINOX』 will result in
+                    black and white music bars bouncing in sync with the orbs
+                    exploding, along with an effect in which the screen starts
+                    bouncing. The main gimmick in which 『EQUINOX』 functions is
+                    in which it inverts the black and white colors that the aura
+                    contains according to the beat of the music it plays.
+                </p>
+            </section>
+
+            <section id="skills" class="panel">
+                            <div class="panel-head">
+                                <span class="panel-index">03B</span>
+                                <h2>Abilities</h2>
+                            </div>
+
+                            <div class="skill-tabs" role="tablist" aria-label="EQUINOX skills">
+                                <button
+                                    id="tab-skill-1"
+                                    class="skill-tab is-active"
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="true"
+                                    aria-controls="panel-skill-1"
+                                    data-skill-tab="1"
+                                >
+                                    <span class="eq-glyph">陰</span> &middot; Release (E)
+                                </button>
+                                <button
+                                    id="tab-skill-2"
+                                    class="skill-tab"
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="false"
+                                    aria-controls="panel-skill-2"
+                                    data-skill-tab="2"
+                                >
+                                    <span class="eq-glyph">陽</span> &middot; Confiscation (T)
+                                </button>
+                                <button
+                                    id="tab-skill-3"
+                                    class="skill-tab"
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="false"
+                                    aria-controls="panel-skill-3"
+                                    data-skill-tab="3"
+                                >
+                                    <span class="eq-glyph">無</span> &middot; Extinction (R)
+                                </button>
+                            </div>
+
+                            <div
+                                id="panel-skill-1"
+                                class="skill-panel is-active"
+                                role="tabpanel"
+                                aria-labelledby="tab-skill-1"
+                                data-skill-panel="1"
+                            >
+                                <p>
+                                    The user puts their arms together and spin, putting their head in their arms while the orbs move faster and
+                                    closer to the player before slowing to an almost complete stop. A sigil pulses along with text 6 times
+                                    throughout the ability. The text that appears during each pulse is chosen from two sentences:
+                                    <code>"D O N'T. R U N. A W A Y. F R O M. Y O U R. F A T E."</code> or
+                                    <code>"C O M E. A N D. F A C E. Y O U R. T R U E. D E S T I N Y."</code>
+                                </p>
+                                <p>
+                                    On the final pulse, the Chinese word "陰" appears. The orbs spin rapidly and a shockwave is released, dealing 4
+                                    hits that deal 50 damage in total (20 + 15 + 10 + 5). The hits landed depend on the distance of nearby players,
+                                    increasing the amount of hits landed the lesser the distance. Meaning, if they were decently far from the user
+                                    but enough to get affected by the ability, it would only deal 5 damage, increasing the damage dealt if they were
+                                    close enough beforehand. 陰 &middot; Release has a windup of 3.6 seconds and in Boss Raids has a cooldown of 6
+                                    seconds.
+                                </p>
+                                <div class="skill-video-frame">
+                                    <video controls preload="metadata" playsinline>
+                                        <source src="videos/EquinoxSkill1.mp4" type="video/mp4" />
+                                    </video>
+                                </div>
+                            </div>
+
+                            <div
+                                id="panel-skill-2"
+                                class="skill-panel"
+                                role="tabpanel"
+                                aria-labelledby="tab-skill-2"
+                                data-skill-panel="2"
+                                hidden
+                            >
+                                <p>
+                                    The user sends a star onto the area ahead, then said star turns into a black hole, sucking up debris from the
+                                    nearby terrain and dealing 1.5 damage per hit for 40 hits to players near the black hole (60 damage total). The
+                                    black hole's position is always on a decent distance in front of the user, meaning they can move the black hole
+                                    to their desire by moving or changing directions.
+                                </p>
+                                <p>
+                                    Additionally, this ability can heal the user proportional to the targets affected by the black hole (even players
+                                    having their PvP off). The ability can heal the user up until around 150 health, if several players are affected (ex.
+                                    players at spawn).
+                                </p>
+                                <p>
+                                    The healing is reduced in boss fights because in fact, the healing is proportional to how many entities that are
+                                    affected by the black hole (including players).
+                                </p>
+                                <p>
+                                    陽 &middot; Confiscation has a windup of 6.5 seconds and in Boss Raids has a cooldown of 30 seconds.
+                                </p>
+                                <div class="skill-video-frame">
+                                    <video controls preload="metadata" playsinline>
+                                        <source src="videos/EquinoxSkill2.mp4" type="video/mp4" />
+                                    </video>
+                                </div>
+                            </div>
+
+                            <div
+                                id="panel-skill-3"
+                                class="skill-panel"
+                                role="tabpanel"
+                                aria-labelledby="tab-skill-3"
+                                data-skill-panel="3"
+                                hidden
+                            >
+                                <p>
+                                    The user T-poses, stopping both orbs from spinning. The user then puts their hand together and spins
+                                    counter-clockwise, the orbs converging and fusing, causing a yin yang symbol to appear, along with the
+                                    Chinese word, 無. After a short windup, the user fires a black &amp; white beam wherever they are facing, dealing
+                                    high damage to anyone hit similar to (AEGIS). This beam deals ~70 damage if the entire duration hits. The
+                                    beam only goes for a certain range, and stops upon hitting an obstacle.
+                                </p>
+                                <div class="skill-video-frame">
+                                    <video controls preload="metadata" playsinline>
+                                        <source src="videos/EquinoxSkill3.mp4" type="video/mp4" />
+                                    </video>
+                                </div>
+                            </div>
+                        </section>
+
+            <section id="cutscene" class="panel">
+                <div class="panel-head">
+                    <span class="panel-index">04</span>
+                    <h2>Cutscene</h2>
+                </div>
+                <p>
+                    <span class="eq-inline-mark" data-text="EQUINOX">
+                        <span class="eq-bracket" aria-hidden="true">『</span
+                        ><span class="eq-text">EQUINOX</span
+                        ><span class="eq-bracket" aria-hidden="true"
+                            >』</span
+                        > </span
+                    >'s cutscene starts with the screen having two clear black
+                    and white sides that swap on beat. It features a star in the
+                    middle that is affected by the black and white sides. There
+                    are pulse effects, music bars, and vertical lines that
+                    appear with the beat of the music, along with smoke and
+                    sparkles spinning around the star in the middle, that are
+                    affected by the black and white sides. At the bottom, there
+                    are texts that appear in the following order:
+                </p>
+
+                <ul class="script-lines eq-script-lines">
+                    <li>
+                        <span class="eq-glyph">陰</span> :
+                        <em>The Negative, that you've granted</em>
+                    </li>
+                    <li>
+                        <span class="eq-glyph">陽</span> :
+                        <em>The Positive, that you've taken</em>
+                    </li>
+                    <li>
+                        <span class="eq-glyph">衡</span> :
+                        <em
+                            >The Equinox, Everything from everywhere, even from
+                            nothing</em
+                        >
+                    </li>
+                    <li>
+                        <span class="eq-glyph">無</span> :
+                        <em
+                            >And you, now having it all, bring yourself close to
+                            The ZERO.</em
+                        >
+                    </li>
+                </ul>
+
+                <p class="cutscene-reveal-row">
+                    Upon the final line of text appearing, the star pulses four
+                    times, the colors swapping after every pulse, the Chinese
+                    words (<code>陰</code>, <code>陽</code>, <code>衡</code>,
+                    <code>無</code>) appearing behind the star after each pulse
+                    with the star gradually speeding up with a bright glint
+                    appearing, then revealing
+                    <span class="eq-inline-mark" data-text="EQUINOX">
+                        <span class="eq-bracket" aria-hidden="true">『</span
+                        ><span class="eq-text">EQUINOX</span
+                        ><span class="eq-bracket" aria-hidden="true">』</span>
+                    </span>
+                    after the final pulse with an explosion sound.
+                    <button
+                        id="replay-cutscene-inline"
+                        class="replay-btn replay-btn-inline"
+                        type="button"
+                    >
+                        Replay Cutscene
+                    </button>
+                </p>
+            </section>
+
+
+            <section id="references" class="panel">
+                <div class="panel-head">
+                    <span class="panel-index">05</span>
+                    <h2>References</h2>
+                </div>
+                <ol class="source-list">
+                    <li>
+                        EQUINOX Cutscene &amp; Collection Footage &mdash;
+                        Uploaded clip (<em>EQUINOCTIAL POINT</em> by rocca108
+                        &amp; aakiro).
+                    </li>
+                </ol>
+            </section>
+        </main>
+
+        <div
+            id="stat-modal"
+            class="stat-modal hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="EQUINOX discovery stats"
+        >
+            <div class="stat-modal-card">
+                <div class="stat-modal-head">
+                    <span>EquinoxStat.webp</span>
+                    <button
+                        id="stat-modal-close"
+                        class="theme-btn"
+                        type="button"
+                        aria-label="Close stat preview"
+                    >
+                        Close
+                    </button>
+                </div>
+                <img
+                    src="images/EquinoxStat.png"
+                    alt="Full EQUINOX discovery stats card"
+                />
+                <p class="stat-modal-caption">
+                    1 in 2,600,000,000 &middot; TRANSCENDENT
+                </p>
+            </div>
+        </div>
+
+        <footer class="foot">
+            <span>EQUINOX Dossier</span>
+            <span>Aura Archive</span>
+        </footer>
+
+        <script src="equinox.js"></script>
+    </body>
+</html>
