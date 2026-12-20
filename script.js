@@ -171,6 +171,39 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+/* Collapsible Aura Sidebar Drawer */
+const auraDrawerToggle = document.getElementById("aura-drawer-toggle");
+const auraDrawer = document.getElementById("aura-drawer");
+const auraDrawerBackdrop = document.getElementById("aura-drawer-backdrop");
+const auraDrawerClose = document.getElementById("aura-drawer-close");
+
+function setAuraDrawerOpen(open) {
+  if (!auraDrawer || !auraDrawerBackdrop || !auraDrawerToggle) return;
+  auraDrawer.classList.toggle("hidden", !open);
+  auraDrawerBackdrop.classList.toggle("hidden", !open);
+  auraDrawerToggle.setAttribute("aria-expanded", String(open));
+  if (open) {
+    auraDrawer.focus({ preventScroll: true });
+  }
+}
+
+if (auraDrawerToggle && auraDrawer && auraDrawerBackdrop) {
+  auraDrawerToggle.addEventListener("click", () => {
+    const isOpen = auraDrawerToggle.getAttribute("aria-expanded") === "true";
+    setAuraDrawerOpen(!isOpen);
+  });
+
+  auraDrawerBackdrop.addEventListener("click", () => setAuraDrawerOpen(false));
+
+  if (auraDrawerClose) {
+    auraDrawerClose.addEventListener("click", () => setAuraDrawerOpen(false));
+  }
+
+  auraDrawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setAuraDrawerOpen(false));
+  });
+}
+
 /* Custom Theme Audio Player */
 const themeAudio = document.getElementById("theme-audio");
 const themePlayBtn = document.getElementById("theme-play-btn");

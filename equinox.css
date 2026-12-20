@@ -1,3 +1,93 @@
+/* Monochrome tokens for EQUINOX */
+.equinox-theme {
+  --eq-bg: #050609;
+  --eq-surface: #0b0d12;
+  --eq-ink: #ffffff;
+  --eq-silver: #cfd6e3;
+  --eq-muted: #9aa2b2;
+  --eq-line: rgba(215, 222, 236, 0.34);
+  --eq-line-bright: rgba(245, 248, 255, 0.85);
+}
+
+/* Fix hardcoded #4e84ff / #8eb8ff accents inherited from maindesign.css */
+.equinox-theme .panel-index,
+.equinox-theme .eyebrow,
+.equinox-theme .monolith-tag,
+.equinox-theme .spec-label,
+.equinox-theme .theme-title,
+.equinox-theme .theme-time,
+.equinox-theme .monolith-caption {
+  color: var(--eq-silver);
+}
+
+.equinox-theme .spec-value,
+.equinox-theme .roll-announcement code {
+  color: var(--eq-ink);
+}
+
+.equinox-theme .roll-announcement {
+  border-left-color: var(--eq-line-bright);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.equinox-theme .spec-card,
+.equinox-theme .monolith-frame,
+.equinox-theme .stat-thumb-btn,
+.equinox-theme .theme-player {
+  background: var(--eq-bg);
+  border-color: var(--eq-line-bright);
+  box-shadow: inset 0 0 0 1px #161922;
+}
+
+.equinox-theme .spec-card:hover {
+  border-color: var(--eq-ink);
+  box-shadow:
+    inset 0 0 0 1px #161922,
+    0 0 14px rgba(255, 255, 255, 0.18);
+}
+
+.equinox-theme .stat-expand-label,
+.equinox-theme .theme-btn,
+.equinox-theme .replay-btn {
+  background: var(--eq-surface);
+  border-color: var(--eq-line-bright);
+  color: var(--eq-ink);
+}
+
+.equinox-theme .theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--eq-ink);
+}
+
+.equinox-theme .theme-seek {
+  accent-color: var(--eq-ink);
+}
+
+/* Fix 01 Description panel so it stops looking like a blue Breakthrough card */
+.equinox-theme .panel,
+.equinox-theme .panel-lore {
+  background: linear-gradient(160deg, rgba(18, 20, 26, 0.92), rgba(5, 6, 9, 0.96));
+  border-color: var(--eq-line);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+}
+
+.equinox-theme .panel-lore {
+  border-color: var(--eq-line-bright);
+}
+
+.equinox-theme .lore-quote {
+  border-left-color: var(--eq-line-bright);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.7rem 1rem 0.7rem 1.2rem;
+}
+
+.equinox-theme .lore-quote p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.18rem;
+  letter-spacing: 0.02em;
+  color: var(--eq-ink);
+}
+
 .equinox-theme {
   --void: #040406;
   --obsidian: rgba(14, 15, 19, 0.78);

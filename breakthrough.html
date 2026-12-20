@@ -45,7 +45,15 @@
         <div id="screen-fade" class="screen-fade" aria-hidden="true"></div>
 
         <header class="topbar">
-            <a class="brand" href="#top">The TRANSCENDENTS</a>
+            <button
+                id="aura-drawer-toggle"
+                class="brand brand-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="aura-drawer"
+            >
+                The TRANSCENDENTS
+            </button>
             <nav class="nav-links" aria-label="Section navigation">
                 <a href="index.html">Home</a>
                 <a href="#description">Description</a>
@@ -144,7 +152,9 @@
                                 />
                             </audio>
                             <div class="theme-meta">
-                                <span class="theme-title">Theme Song: Flow - Creo</span>
+                                <span class="theme-title"
+                                    >Theme Song: Flow - Creo</span
+                                >
                                 <span id="theme-time" class="theme-time"
                                     >0:00 / 0:00</span
                                 >
@@ -291,10 +301,21 @@
                     <li><em>world?</em></li>
                 </ul>
                 <p class="cutscene-reveal-row">
-                        Then the cutscene transitions to a black screen again then fades away, revealing
-                        <img class="inline-banner" src="Images/BreakthroughBanner.png" alt="BREAKTHROUGH">.
-                        <button id="replay-cutscene-inline" class="replay-btn replay-btn-inline" type="button">Replay Cutscene</button>
-                      </p>
+                    Then the cutscene transitions to a black screen again then
+                    fades away, revealing
+                    <img
+                        class="inline-banner"
+                        src="Images/BreakthroughBanner.png"
+                        alt="BREAKTHROUGH"
+                    />.
+                    <button
+                        id="replay-cutscene-inline"
+                        class="replay-btn replay-btn-inline"
+                        type="button"
+                    >
+                        Replay Cutscene
+                    </button>
+                </p>
             </section>
 
             <section id="reaction" class="panel">
@@ -418,6 +439,41 @@
             <span>BREAKTHROUGH Dossier</span>
             <span>Last updated December 20, 2026</span>
         </footer>
+
+        <div
+            id="aura-drawer-backdrop"
+            class="aura-drawer-backdrop hidden"
+            aria-hidden="true"
+        ></div>
+
+        <aside
+            id="aura-drawer"
+            class="aura-drawer hidden"
+            aria-label="Transcendent auras"
+            tabindex="-1"
+        >
+            <div class="aura-drawer-head">
+                <span class="aura-drawer-title">Auras</span>
+                <button
+                    id="aura-drawer-close"
+                    class="theme-btn"
+                    type="button"
+                    aria-label="Close aura sidebar"
+                >
+                    Close
+                </button>
+            </div>
+            <nav class="aura-drawer-list" aria-label="Aura pages">
+                <a class="aura-drawer-link" href="breakthrough.html">
+                    <span class="aura-drawer-name">BREAKTHROUGH</span>
+                    <span class="aura-drawer-rarity">1 in 1,999,999,999</span>
+                </a>
+                <a class="aura-drawer-link" href="equinox.html">
+                    <span class="aura-drawer-name">『EQUINOX』</span>
+                    <span class="aura-drawer-rarity">1 in 2,500,000,000</span>
+                </a>
+            </nav>
+        </aside>
 
         <script src="script.js"></script>
     </body>
