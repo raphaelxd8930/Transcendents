@@ -3,7 +3,9 @@ const rollBtn = document.getElementById("roll-btn");
 const overlay = document.getElementById("cutscene-overlay");
 const video = document.getElementById("cutscene-video");
 const skipBtn = document.getElementById("skip-cutscene");
-const replayBtn = document.getElementById("replay-cutscene");
+const replayBtn =
+  document.getElementById("replay-cutscene-inline") ||
+  document.getElementById("replay-cutscene");
 const screenFade = document.getElementById("screen-fade");
 
 const FIRST_ROLL_STORAGE_KEY = "breakthrough_first_roll_completed";
