@@ -1,31 +1,27 @@
-/* BREAKTHROUGH-exclusive theme & accent overrides */
 .breakthrough-theme {
-  --void: #03050c;
-  --cobalt: #4e84ff;
-  --flare: #e7f0ff;
-  --text: #dce6ff;
-  --muted: #8ea4d2;
-  --line: rgba(130, 174, 255, 0.26);
-  --line-bright: rgba(206, 228, 255, 0.72);
+    --void: #03050c;
+    --cobalt: #4e84ff;
+    --flare: #e7f0ff;
+    --text: #dce6ff;
+    --muted: #8ea4d2;
+    --line: rgba(130, 174, 255, 0.26);
+    --line-bright: rgba(206, 228, 255, 0.72);
 }
 
 .breakthrough-theme .inline-badge {
-  display: inline-block;
-  padding: 0.12rem 0.65rem;
-  margin: 0 0.15rem;
-  font-family: var(--font-aura);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  color: var(--flare);
-  background: linear-gradient(
-    90deg,
-    rgba(35, 52, 108, 0.85),
-    rgba(145, 178, 255, 0.35),
-    rgba(35, 52, 108, 0.85)
-  );
-  border: 1px solid var(--line-bright);
-  border-radius: 3px;
-  box-shadow: 0 0 14px rgba(78, 132, 255, 0.35);
-  vertical-align: middle;
+    display: inline-block;
+    padding: 0.12rem 0.65rem;
+    font-family: var(--font-aura);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--flare);
+    background: linear-gradient(
+        90deg,
+        rgba(35, 52, 108, 0.85),
+        rgba(145, 178, 255, 0.35),
+        rgba(35, 52, 108, 0.85)
+    );
+    border: 1px solid var(--line-bright);
+    border-radius: 3px;
 }

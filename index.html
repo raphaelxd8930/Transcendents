@@ -8,12 +8,12 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Fondamento:ital@0;1&family=Montserrat:wght@700;800;900&family=Noto+Serif+TC:wght@600;700;900&family=Sarpanch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fondamento:ital@0;1&family=Kings&family=Montserrat:wght@700;800;900&family=Noto+Serif+TC:wght@600;700;900&family=Press+Start+2P&family=Rajdhani:wght@300;500&family=Sarpanch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="breakthrough.css" />
-        <link rel="stylesheet" href="home.css" />
         <link rel="stylesheet" href="maindesign.css" />
+
+        <link rel="stylesheet" href="home.css" />
     </head>
     <body class="home-body home-theme">
         <header class="topbar">
@@ -27,6 +27,40 @@
                 <p class="lead">Click an aura banner to open its dossier.</p>
 
                 <nav class="aura-grid" aria-label="Aura dossiers">
+                    <div
+                        class="aura-banner-card aura-banner-card--nyctophobia is-disabled"
+                        aria-disabled="true"
+                        aria-label="nyctophobia — dossier unavailable"
+                    >
+                        <span class="aura-wordmark--nyctophobia">nyctophobia</span>
+                        <span class="aura-banner-meta">1 in 1,011,111,010</span>
+                        <span class="aura-status-tag">Dossier Pending</span>
+                    </div>
+
+                    <div
+                        class="aura-banner-card aura-banner-card--pixelation is-disabled"
+                        aria-disabled="true"
+                        aria-label="PIXELATION — dossier unavailable"
+                    >
+                        <span class="aura-wordmark--pixelation">
+                            <span class="px-box" aria-hidden="true">▣</span>
+                            <span class="px-text">PIXELATION</span>
+                            <span class="px-box" aria-hidden="true">▣</span>
+                        </span>
+                        <span class="aura-banner-meta">1 in 1,073,741,824</span>
+                        <span class="aura-status-tag">Dossier Pending</span>
+                    </div>
+
+                    <div
+                        class="aura-banner-card aura-banner-card--luminosity is-disabled"
+                        aria-disabled="true"
+                        aria-label="LUMINOSITY — dossier unavailable"
+                    >
+                        <span class="aura-wordmark--luminosity">[ LUMINOSITY ]</span>
+                        <span class="aura-banner-meta">1 in 1,200,000,000</span>
+                        <span class="aura-status-tag">Dossier Pending</span>
+                    </div>
+
                     <a
                         class="aura-banner-card aura-banner-card--breakthrough"
                         href="breakthrough.html"
@@ -43,13 +77,25 @@
                     <a
                         class="aura-banner-card aura-banner-card--equinox"
                         href="equinox.html"
-                        aria-label="EQUINOX — 1 in 2,600,000,000"
+                        aria-label="EQUINOX — 1 in 2,500,000,000"
                     >
                         <span class="aura-banner-wordmark" data-text="EQUINOX">
-                            <span class="eq-bracket" aria-hidden="true">『</span><span class="eq-text">EQUINOX</span><span class="eq-bracket" aria-hidden="true">』</span>
+                            <span class="eq-bracket" aria-hidden="true">『</span>
+                            <span class="eq-text">EQUINOX</span>
+                            <span class="eq-bracket" aria-hidden="true">』</span>
                         </span>
                         <span class="aura-banner-meta">1 in 2,500,000,000</span>
                     </a>
+
+                    <div
+                        class="aura-banner-card aura-banner-card--treehouse is-disabled"
+                        aria-disabled="true"
+                        aria-label="Tree House — dossier unavailable"
+                    >
+                        <span class="aura-wordmark--treehouse">Tree House</span>
+                        <span class="aura-banner-meta">1 in 3,800,000,000</span>
+                        <span class="aura-status-tag">Dossier Pending</span>
+                    </div>
                 </nav>
             </section>
         </main>

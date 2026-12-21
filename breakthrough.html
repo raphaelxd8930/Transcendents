@@ -11,8 +11,8 @@
             href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fondamento:ital@0;1&family=Montserrat:wght@700;800;900&family=Sarpanch:wght@400;500;600;700&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="breakthrough.css" />
         <link rel="stylesheet" href="maindesign.css" />
+        <link rel="stylesheet" href="breakthrough.css" />
     </head>
     <body class="roll-gate-active">
         <!-- Centered Roll Gate -->
@@ -64,6 +64,74 @@
                 <a href="#references">References</a>
             </nav>
         </header>
+
+        <div
+            id="aura-drawer-backdrop"
+            class="aura-drawer-backdrop hidden"
+            aria-hidden="true"
+        ></div>
+
+        <aside
+            id="aura-drawer"
+            class="aura-drawer hidden"
+            aria-label="Transcendent auras"
+            aria-hidden="true"
+            tabindex="-1"
+        >
+            <div class="aura-drawer-head">
+                <span class="aura-drawer-title">Auras</span>
+                <button
+                    id="aura-drawer-close"
+                    class="theme-btn"
+                    type="button"
+                    aria-label="Close aura sidebar"
+                >
+                    Close
+                </button>
+            </div>
+            <nav class="aura-drawer-list" aria-label="Aura pages">
+                <a class="aura-drawer-link" href="breakthrough.html">
+                    <span>
+                        <span class="aura-drawer-name">BREAKTHROUGH</span>
+                        <span class="aura-drawer-rarity">1 in 1,999,999,999</span>
+                    </span>
+                </a>
+                <a class="aura-drawer-link" href="equinox.html">
+                    <span>
+                        <span class="aura-drawer-name">『EQUINOX』</span>
+                        <span class="aura-drawer-rarity">1 in 2,500,000,000</span>
+                    </span>
+                </a>
+                <div class="aura-drawer-link is-disabled" aria-disabled="true">
+                    <span>
+                        <span class="aura-drawer-name">nyctophobia</span>
+                        <span class="aura-drawer-rarity">1 in 1,011,111,010</span>
+                    </span>
+                    <span class="aura-status-tag">Locked</span>
+                </div>
+                <div class="aura-drawer-link is-disabled" aria-disabled="true">
+                    <span>
+                        <span class="aura-drawer-name">PIXELATION</span>
+                        <span class="aura-drawer-rarity">1 in 1,073,741,824</span>
+                    </span>
+                    <span class="aura-status-tag">Locked</span>
+                </div>
+                <div class="aura-drawer-link is-disabled" aria-disabled="true">
+                    <span>
+                        <span class="aura-drawer-name">LUMINOSITY</span>
+                        <span class="aura-drawer-rarity">1 in 1,200,000,000</span>
+                    </span>
+                    <span class="aura-status-tag">Locked</span>
+                </div>
+                <div class="aura-drawer-link is-disabled" aria-disabled="true">
+                    <span>
+                        <span class="aura-drawer-name">Tree House</span>
+                        <span class="aura-drawer-rarity">1 in 3,800,000,000</span>
+                    </span>
+                    <span class="aura-status-tag">Locked</span>
+                </div>
+            </nav>
+        </aside>
 
         <main id="top" class="stage">
             <section class="hero">
@@ -305,7 +373,7 @@
                     fades away, revealing
                     <img
                         class="inline-banner"
-                        src="Images/BreakthroughBanner.png"
+                        src="images/BreakthroughBanner.png"
                         alt="BREAKTHROUGH"
                     />.
                     <button
@@ -410,6 +478,7 @@
             class="stat-modal hidden"
             role="dialog"
             aria-modal="true"
+            aria-hidden="true"
             aria-label="BREAKTHROUGH discovery stats"
         >
             <div class="stat-modal-card">
@@ -425,7 +494,7 @@
                     </button>
                 </div>
                 <img
-                    src="Images/BreakthroughStat.webp"
+                    src="images/BreakthroughStat.webp"
                     alt="Full BREAKTHROUGH discovery stats card"
                 />
                 <p class="stat-modal-caption">
@@ -439,41 +508,6 @@
             <span>BREAKTHROUGH Dossier</span>
             <span>Last updated December 20, 2026</span>
         </footer>
-
-        <div
-            id="aura-drawer-backdrop"
-            class="aura-drawer-backdrop hidden"
-            aria-hidden="true"
-        ></div>
-
-        <aside
-            id="aura-drawer"
-            class="aura-drawer hidden"
-            aria-label="Transcendent auras"
-            tabindex="-1"
-        >
-            <div class="aura-drawer-head">
-                <span class="aura-drawer-title">Auras</span>
-                <button
-                    id="aura-drawer-close"
-                    class="theme-btn"
-                    type="button"
-                    aria-label="Close aura sidebar"
-                >
-                    Close
-                </button>
-            </div>
-            <nav class="aura-drawer-list" aria-label="Aura pages">
-                <a class="aura-drawer-link" href="breakthrough.html">
-                    <span class="aura-drawer-name">BREAKTHROUGH</span>
-                    <span class="aura-drawer-rarity">1 in 1,999,999,999</span>
-                </a>
-                <a class="aura-drawer-link" href="equinox.html">
-                    <span class="aura-drawer-name">『EQUINOX』</span>
-                    <span class="aura-drawer-rarity">1 in 2,500,000,000</span>
-                </a>
-            </nav>
-        </aside>
 
         <script src="script.js"></script>
     </body>
